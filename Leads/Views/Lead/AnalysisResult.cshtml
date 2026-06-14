@@ -1,0 +1,116 @@
+﻿@model Leads.Models.Lead
+
+@{
+    ViewData["Title"] = "تقرير تحليل العميل";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-3 bg-white">
+        <div class="card-header text-white text-center py-4 rounded-top" style="background: linear-gradient(135deg, #0288d1, #0097a7);">
+            <h3 class="mb-0 fw-bold"><i class="fas fa-file-invoice-dollar me-2"></i> تقرير تقييم العميل الاستراتيجي</h3>
+        </div>
+
+        <div class="card-body p-5" style="background-color: #fbfcfd;">
+            <div class="row g-5">
+                <div class="col-md-6 border-end border-light-subtle">
+                    <h4 class="text-primary mb-4 pb-2 border-bottom fw-bold">
+                        <i class="fas fa-id-card me-2"></i> بيانات الملف الشخصي
+                    </h4>
+                    <div class="mb-3 fs-5"><strong>اسم المتجر / الشركة:</strong> <span class="text-dark fw-bold">@Model.LeadName</span></div>
+                    <div class="mb-3"><strong>مجال البزنس:</strong> <span class="badge bg-light text-dark border p-2">@Model.LeadIndustry</span></div>
+                    <div class="mb-3"><strong>الميزانية المتوقعة:</strong> <span class="badge bg-success-subtle text-success fs-6 px-3 py-2 rounded-pill fw-bold">@Model.LeadBudget ريال</span></div>
+                    <div class="mb-3">
+                        <strong class="d-block mb-2 text-secondary">المشكلة أو الفيدباك الحالي:</strong>
+                        <p class="p-3 bg-white rounded text-muted lh-base border shadow-sm">@Model.LeadProblem</p>
+                    </div>
+                    <hr class="text-muted opacity-25" />
+                    <div class="mb-2"><strong><i class="fas fa-phone text-info me-2"></i> رقم التواصل:</strong> <span class="text-dark">@Model.PhoneNumber</span></div>
+                    <div class="mb-2"><strong><i class="fas fa-globe text-info me-2"></i> رابط المتجر:</strong> <a href="http://@Model.StoreUrl" target="_blank" class="text-primary fw-medium">@Model.StoreUrl</a></div>
+                    <div><strong><i class="fas fa-envelope text-info me-2"></i> البريد الإلكتروني:</strong> <span class="text-dark">@Model.Email</span></div>
+                </div>
+
+                <div class="col-md-6 px-4">
+                    <h4 class="text-success-emphasis mb-4 pb-2 border-bottom fw-bold">
+                        <i class="fas fa-brain me-2"></i> قرارات وفلترة الـ AI Agent
+                    </h4>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">حالة التأهيل للبزنس (Qualification):</label>
+                        @if (Model.IsQualified == true)
+                        {
+                            <h2 class="text-success fw-bold"><i class="fas fa-check-circle me-2"></i> عميل مؤهل (Qualified)</h2>
+                        }
+                        else
+                        {
+                            <h2 class="text-danger fw-bold"><i class="fas fa-times-circle me-2"></i> عميل غير مؤهل للخدمة</h2>
+                        }
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">درجة ملاءمة العميل لشروطنا (Score):</label>
+                        <div class="progress rounded-pill" style="height: 25px; background-color: #e9ecef;">
+                            <div class="progress-bar bg-info-custom progress-bar-striped progress-bar-animated text-white fw-bold" role="progressbar" style="width: @(Model.Score * 10)%;">
+                                @Model.Score / 10
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <p class="fs-5">
+                            <strong>جدية ونية الشراء (Intent):</strong>
+                            <span class="badge @(Model.IntentLevel == "High" ? "bg-success" : "bg-warning text-dark") p-2 fs-6 rounded-pill">@Model.IntentLevel</span>
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-3 border border-success-subtle shadow-sm" style="background-color: #f0fdf4;">
+                        <strong class="text-success fs-5 d-block mb-2"><i class="fas fa-comment-alt me-2"></i> التوصية والسبب الاستراتيجي:</strong>
+                        <p class="text-dark-custom mt-2 mb-0 lh-base fw-medium">@Model.Reason</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white border-top-0 text-center py-4">
+            <a asp-action="Index" class="btn btn-outline-secondary px-4 me-2 shadow-sm rounded-pill fw-bold">العودة للوحة التحكم</a>
+            <button onclick="window.print()" class="btn btn-success-custom px-4 shadow-sm rounded-pill fw-bold text-white"><i class="fas fa-print me-1"></i> طباعة هذا التقرير</button>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    body {
+        background-color: #f4f7fc !important;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .bg-success-subtle {
+        background-color: #e8f5e9 !important;
+    }
+
+    .text-success {
+        color: #2e7d32 !important;
+    }
+
+    .text-success-emphasis {
+        color: #006064 !important;
+    }
+
+    .bg-info-custom {
+        background: linear-gradient(90deg, #0288d1, #26c6da) !important;
+    }
+
+    .text-dark-custom {
+        color: #2b2b2b !important;
+    }
+
+    .btn-success-custom {
+        background-color: #2e7d32 !important;
+        border: none;
+    }
+
+        .btn-success-custom:hover {
+            background-color: #1b5e20 !important;
+        }
+</style>
